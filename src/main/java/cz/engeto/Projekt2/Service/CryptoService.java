@@ -3,6 +3,7 @@ package cz.engeto.Projekt2.Service;
 import cz.engeto.Projekt2.Controller.CryptoController;
 import cz.engeto.Projekt2.Exception.CryptoException;
 import cz.engeto.Projekt2.Model.Crypto;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,7 +13,7 @@ public class CryptoService {
     private CryptoController cryptoController = new CryptoController();
 
     @PostMapping("cryptos")
-    public String addCrypto(@RequestBody Crypto crypto)
+    public String addCrypto(@Valid @RequestBody Crypto crypto)
     {
         try{
             cryptoController.addCrypto(crypto);
@@ -25,7 +26,7 @@ public class CryptoService {
     }
 
     @PutMapping("cryptos/{id}")
-    public String updateCrypto(@RequestBody Crypto crypto, @PathVariable int id)
+    public String updateCrypto(@Valid @RequestBody Crypto crypto, @PathVariable int id)
     {
         try{
             cryptoController.addCrypto(crypto);

@@ -1,10 +1,18 @@
 package cz.engeto.Projekt2.Model;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotEmpty;
+
 public class Crypto {
+    @Min(value = 0, message = "Hodnota nesmí být záporné číslo")
     private Integer id;
+    @NotEmpty
     private String name;
+    @NotEmpty
     private String symbol;
+    @Min(value = 0, message = "Hodnota nesmí být záporné číslo")
     private double price;
+    @Min(value = 0, message = "Hodnota nesmí být záporné číslo")
     private double quantity;
 
     public Crypto(Integer id, String name, String symbol, double price, double quantity) {
