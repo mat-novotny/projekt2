@@ -1,72 +1,78 @@
 package cz.engeto.Projekt2.Service;
 
-import cz.engeto.Projekt2.Controller.CryptoController;
 import cz.engeto.Projekt2.Exception.CryptoException;
 import cz.engeto.Projekt2.Model.Crypto;
-import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
-@RestController
 public class CryptoService {
-    private CryptoController cryptoController = new CryptoController();
-
-    @PostMapping("cryptos")
-    public String addCrypto(@Valid @RequestBody Crypto crypto)
+    private ArrayList<Crypto> cryptoArray = new ArrayList<>();
+    public void addCrypto(Crypto crypto)
     {
-        try{
-            cryptoController.addCrypto(crypto);
-            return "Kryptoměna úspěšně vložena";
-        }
-            catch(CryptoException e)
-            {
-                return "Chyba při vkládání kryptoměny: " + e.getMessage();
-            }
-    }
-
-    @PutMapping("cryptos/{id}")
-    public String updateCrypto(@Valid @RequestBody Crypto crypto, @PathVariable int id)
-    {
-        try{
-            cryptoController.addCrypto(crypto);
-            return "Kryptoměna úspěšně aktualizována";
-        }
-        catch(CryptoException e)
+        if(cryptoArray.stream().anyMatch(x->x.getId().equals(crypto.getId())))
         {
-            return "Chyba při aktualizaci kryptoměny: " + e.getMessage();
+            throw new CryptoException("Zadané ID už patří jiné kryptoměně na seznamu. ID: " + crypto.getId());
+        }
+        else
+        {
+            cryptoArray.add(crypto);
         }
     }
 
-    @GetMapping("cryptos")
-    public List<Crypto> getAllCryptos()
+    public void updateCrypto(Crypto crypto)
     {
-        return cryptoController.getCryptoArray();
-    }
-
-    @GetMapping("cryptos")
-    public void sortCryptos(@RequestParam String search)
-    {
-        switch(search){
-            case "price":
-                cryptoController.sortByPrice();
-                break;
-            case "name":
-                cryptoController.sortByName();
-                break;
-            case "quantity":
-                cryptoController.sortByQuantity();
-                break;
+        Crypto toUpdate = cryptoArray.stream().filter(r->r.getId().equals(crypto.getId())).findFirst().orElse(null);
+        if(toUpdate.equals(null))
+        {
+            throw new CryptoException("Kryptoměna se zadaným ID není na seznamu. ID: " + crypto.getId());
         }
-        getAllCryptos();
+        else
+        {
+            toUpdate = crypto;
+        }
+    }
+    public List<Crypto> sortCrypto(String sort)
+    {        switch(sort){
+        case "price":
+            cryptoArray.sort(Comparator.comparing(Crypto::getPrice));
+            break;
+        case "name":
+            cryptoArray.sort(Comparator.comparing(Crypto::getPrice));
+            break;
+        case "quantity":
+            cryptoArray.sort(Comparator.comparing(Crypto::getQuantity));
+            break;
+    }
+    return cryptoArray;
+
+    }
+    public void sortByPrice()
+    {
+        cryptoArray.sort(Comparator.comparing(Crypto::getPrice));
+    }
+    public void sortByName()
+    {
+        cryptoArray.sort(Comparator.comparing(Crypto::getName));
+    }
+    public void sortByQuantity()
+    {
+        cryptoArray.sort(Comparator.comparing(Crypto::getQuantity));
     }
 
-    @GetMapping("cryptos/{id}")
-    public Crypto getCrypto(@PathVariable int id)
+    public ArrayList<Crypto> getCryptoArray()
     {
-        Crypto crypto = cryptoController.getCryptoArray().stream().filter(x->x.getId().equals(id)).findFirst().orElse(null);
+        return cryptoArray;
+    }
+
+    public Crypto getCryptoFromID(int id)
+    {
+        Crypto crypto = cryptoArray.stream().filter(x->x.getId().equals(id)).findFirst().orElse(null);
         return crypto;
     }
 
 
 }
+
+
