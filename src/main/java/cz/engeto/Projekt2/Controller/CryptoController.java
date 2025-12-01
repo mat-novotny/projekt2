@@ -29,7 +29,7 @@ public class CryptoController {
     public String updateCrypto(@Valid @RequestBody Crypto crypto, @PathVariable int id)
     {
         try{
-            cryptoService.addCrypto(crypto);
+            cryptoService.updateCrypto(crypto);
             return "Kryptoměna úspěšně aktualizována";
         }
         catch(CryptoException e)
@@ -39,16 +39,13 @@ public class CryptoController {
     }
 
     @GetMapping("cryptos")
-    public List<Crypto> getAllCryptos()
+    public List<Crypto> getAllCryptos(@RequestParam(required = false) String sort)
     {
+        if(sort!=null)
+        {
+            cryptoService.sortCrypto(sort);
+        }
         return cryptoService.getCryptoArray();
-    }
-
-    @GetMapping("cryptos")
-    public void sortCryptos(@RequestParam String sort)
-    {
-        cryptoService.sortCrypto(sort);
-        getAllCryptos();
     }
 
     @GetMapping("cryptos/{id}")
@@ -56,6 +53,11 @@ public class CryptoController {
     {
         Crypto crypto = cryptoService.getCryptoFromID(id);
         return crypto;
+    }
+    @GetMapping("portfolio-value")
+    public double getValue()
+    {
+        return cryptoService.getValue();
     }
 
 

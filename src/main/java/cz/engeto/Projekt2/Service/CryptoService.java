@@ -48,18 +48,6 @@ public class CryptoService {
     return cryptoArray;
 
     }
-    public void sortByPrice()
-    {
-        cryptoArray.sort(Comparator.comparing(Crypto::getPrice));
-    }
-    public void sortByName()
-    {
-        cryptoArray.sort(Comparator.comparing(Crypto::getName));
-    }
-    public void sortByQuantity()
-    {
-        cryptoArray.sort(Comparator.comparing(Crypto::getQuantity));
-    }
 
     public ArrayList<Crypto> getCryptoArray()
     {
@@ -72,7 +60,15 @@ public class CryptoService {
         return crypto;
     }
 
-
+    public double getValue()
+    {
+        double value = 0;
+        for(Crypto crypto: cryptoArray)
+        {
+            value += crypto.getQuantity()*crypto.getPrice();
+        }
+        return value;
+    }
 }
 
 
