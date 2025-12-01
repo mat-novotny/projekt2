@@ -21,16 +21,19 @@ public class CryptoService {
         }
     }
 
-    public void updateCrypto(Crypto crypto)
+    public void updateCrypto(Crypto crypto, int id)
     {
-        Crypto toUpdate = cryptoArray.stream().filter(r->r.getId().equals(crypto.getId())).findFirst().orElse(null);
+        Crypto toUpdate = cryptoArray.stream().filter(r->r.getId().equals(id)).findFirst().orElse(null);
         if(toUpdate.equals(null))
         {
             throw new CryptoException("Kryptoměna se zadaným ID není na seznamu. ID: " + crypto.getId());
         }
         else
         {
-            toUpdate = crypto;
+            toUpdate.setName(crypto.getName());
+            toUpdate.setSymbol(crypto.getSymbol());
+            toUpdate.setPrice(crypto.getPrice());
+            toUpdate.setQuantity(crypto.getQuantity());
         }
     }
     public List<Crypto> sortCrypto(String sort)
@@ -39,7 +42,7 @@ public class CryptoService {
             cryptoArray.sort(Comparator.comparing(Crypto::getPrice));
             break;
         case "name":
-            cryptoArray.sort(Comparator.comparing(Crypto::getPrice));
+            cryptoArray.sort(Comparator.comparing(Crypto::getName));
             break;
         case "quantity":
             cryptoArray.sort(Comparator.comparing(Crypto::getQuantity));

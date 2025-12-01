@@ -29,7 +29,7 @@ public class CryptoController {
     public String updateCrypto(@Valid @RequestBody Crypto crypto, @PathVariable int id)
     {
         try{
-            cryptoService.updateCrypto(crypto);
+            cryptoService.updateCrypto(crypto,id);
             return "Kryptoměna úspěšně aktualizována";
         }
         catch(CryptoException e)
